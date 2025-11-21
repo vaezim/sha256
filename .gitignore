@@ -1,0 +1,5 @@
+sha256
+libsha256lib.a
+*.swp
+*.o
+
