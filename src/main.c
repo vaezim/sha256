@@ -28,7 +28,7 @@ int main(int argc, char *argv[])
     WORD *msg_hash = malloc(BYTES_PER_HASH); // 256 bits
     sha256(msg, strlen(argv[1]), msg_hash);
     
-    for (unsigned i=0; i < BITS_PER_HASH/BITS_PER_WORD; i++) {
+    for (unsigned i=0; i < WORDS_IN_HASH; i++) {
         printf("%08x", msg_hash[i]);
     }
     printf("\n");

@@ -16,6 +16,7 @@ typedef uint32_t WORD;
 #define BITS_PER_HASH   256
 #define BYTES_PER_HASH  (BITS_PER_HASH/8)
 
+#define WORDS_IN_HASH   (BITS_PER_HASH/BITS_PER_WORD)
 #define WORDS_IN_MSG_SCHEDULE   64
 
 /// Constants

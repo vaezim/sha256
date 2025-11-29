@@ -56,12 +56,13 @@ void sha256(BYTE *msg, size_t l /* msg_size_bytes */, WORD *msg_hash)
     // Find k >= 0 such that (l*8+1+k) mod 512 = 448
     size_t k;
     size_t l_bits = l*8;
+    size_t l_bits_mod512 = l_bits % BITS_PER_BLOCK;
     size_t rhs = BITS_PER_BLOCK - 64; // 448
-    
-    if (l_bits + 1 <= rhs) {
-        k = rhs - (l_bits + 1);
+
+    if (l_bits_mod512 + 1 <= rhs) {
+        k = rhs - (l_bits_mod512 + 1);
     } else {
-        k = BITS_PER_BLOCK - (l_bits + 1 - rhs);
+        k = BITS_PER_BLOCK - (l_bits_mod512 + 1 - rhs);
     }
 
     // Padded message size: l bytes + 1 bit(1) + k bits(all zeros) + 64 bits(l in binary)
@@ -77,7 +78,7 @@ void sha256(BYTE *msg, size_t l /* msg_size_bytes */, WORD *msg_hash)
     }
     
     // Initial values of hash
-    WORD H[8] = {
+    WORD H[WORDS_IN_HASH] = {
         0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
         0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
     };
